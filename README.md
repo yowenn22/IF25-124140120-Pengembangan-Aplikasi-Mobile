@@ -16,7 +16,13 @@ Ubah Hello World bawaan proyek KMP menjadi:
 | Nama | Yowen Daniel |
 | NIM | 124140120 |
 | Target yang dijalankan | Android (emulator Pixel 7) |
-| Tautan commit | (diisi setelah push) |
+| Tautan commit | (tempel tautan commit Anda di sini setelah push) |
+
+## Tangkapan Layar Aplikasi
+
+Aplikasi berjalan di emulator **Pixel 7 (Android API 37)**:
+
+![Tangkapan layar aplikasi Halo KMP di emulator Android](docs/screenshot-halo-kmp-android.png)
 
 ## Struktur kode `expect` / `actual`
 
