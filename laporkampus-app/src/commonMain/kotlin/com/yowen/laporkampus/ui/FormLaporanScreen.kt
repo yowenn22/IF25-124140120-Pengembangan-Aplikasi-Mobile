@@ -1,0 +1,93 @@
+package com.yowen.laporkampus.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jaringan", "Lainnya")
+
+/**
+ * Form laporan baru (Bagian 2).
+ *
+ * @param selesai dipanggil SEKALI dengan id laporan yang baru tersimpan.
+ *   App.kt memakai callback ini untuk pindah ke RuteDetail(idBaru).
+ *   Nama parameter ini sengaja "selesai", sesuai perintah tugas.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FormLaporanScreen(
+    selesai: (Int) -> Unit,
+    kembali: () -> Unit,
+    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+) {
+    val state by vm.uiState.collectAsState()
+
+    // LaunchedEffect: efek samping hanya saat idTersimpan BERUBAH.
+    // Tanpa ini, memanggil selesai() langsung di badan Composable akan
+    // terpanggil berulang-ulang setiap recomposition.
+    // idTersimpan awalnya null -> let tidak jalan; setelah simpan berisi
+    // id baru -> selesai(id) dipanggil satu kali.
+    LaunchedEffect(state.idTersimpan) {
+        state.idTersimpan?.let(selesai)
+    }
+
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        TextButton(onClick = kembali) { Text("Kembali") }
+        Text("Buat laporan baru", fontSize = 24.sp)
+        KolomTeks("Judul laporan", state.judul, state.galatJudul, onValueChange = vm::ubahJudul)
+        Text("Kategori")
+        // FlowRow (bukan Row) supaya 5 chip bisa turun ke baris berikut,
+        // tidak terpotong di layar sempit.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            KATEGORI_LAPORAN.forEach { kategori ->
+                FilterChip(
+                    selected = state.kategori == kategori,
+                    onClick = { vm.ubahKategori(kategori) },
+                    label = { Text(kategori) }
+                )
+            }
+        }
+        KolomTeks(
+            "Alamat / lokasi",
+            state.lokasi,
+            state.galatLokasi,
+            onValueChange = vm::ubahLokasi
+        )
+        KolomTeks(
+            "Deskripsi",
+            state.deskripsi,
+            state.galatDeskripsi,
+            barisBanyak = true,
+            onValueChange = vm::ubahDeskripsi
+        )
+        KolomTeks("Nama pelapor", state.pelapor, onValueChange = vm::ubahPelapor)
+        Text("Tanggal: ${state.tanggal}")
+        Button(
+            onClick = vm::simpan,
+            enabled = state.bisaSimpan,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(if (state.sedangMenyimpan) "Menyimpan" else "Simpan laporan")
+        }
+    }
+}

@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":my-profile-app")
+include(":laporkampus-app")

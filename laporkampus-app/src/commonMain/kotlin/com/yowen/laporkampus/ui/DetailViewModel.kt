@@ -1,0 +1,39 @@
+package com.yowen.laporkampus.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.yowen.laporkampus.data.PenyimpananLaporan
+import com.yowen.laporkampus.model.Laporan
+import com.yowen.laporkampus.model.StatusLaporan
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+/**
+ * Tiga keadaan layar detail (Bagian 3).
+ * Memuat = nilai awal stateIn, sebelum Flow pertama kali mengeluarkan data.
+ * Ada = laporan dengan id itu ketemu.
+ * TidakDitemukan = tidak ada laporan dengan id itu (misalnya id 999).
+ */
+sealed class DetailUiState {
+    data object Memuat : DetailUiState()
+    data class Ada(val laporan: Laporan) : DetailUiState()
+    data object TidakDitemukan : DetailUiState()
+}
+
+class DetailViewModel(private val id: Int) : ViewModel() {
+    val uiState: StateFlow<DetailUiState> = PenyimpananLaporan.daftar
+        .map { semua ->
+            val laporan = semua.find { it.id == id }
+            if (laporan == null) DetailUiState.TidakDitemukan
+            else DetailUiState.Ada(laporan)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DetailUiState.Memuat)
+
+    fun ubahStatus(statusBaru: StatusLaporan) =
+        PenyimpananLaporan.ubahStatus(id, statusBaru)
+
+    /** Baru -> Diproses -> Selesai. Dipakai tombol di LayarDetail. */
+    fun majuStatus() = PenyimpananLaporan.majuStatus(id)
+}
