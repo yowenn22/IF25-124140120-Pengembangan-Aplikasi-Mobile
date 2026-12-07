@@ -21,11 +21,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.yowen.laporkampus.db.LaporKampusDb
 
 val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jaringan", "Lainnya")
 
 /**
- * Form laporan baru (Bagian 2 Minggu 5, diubah di Minggu 6).
+ * Form laporan baru (Bagian 2 Minggu 5, diubah di Minggu 6 dan 7).
  *
  * @param selesai dipanggil SEKALI dengan id laporan yang baru tersimpan.
  *   App.kt memakai callback ini untuk pindah ke RuteDetail(idBaru).
@@ -33,13 +34,18 @@ val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jarin
  *   berhasil dan pesannya persis "Laporan terkirim" — lihat
  *   FormLaporanViewModel.simpan(). Kalau gagal, form tetap di tempat
  *   dan menampilkan pesanGagal di bawah tombol Simpan.
+ *
+ * Minggu 7: db dipakai FormLaporanViewModel untuk draf otomatis —
+ * saat form dibuka, draf terakhir (kalau ada) langsung terisi;
+ * setiap isian berubah, draf tersimpan otomatis setelah 500 ms.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FormLaporanScreen(
     selesai: (Int) -> Unit,
     kembali: () -> Unit,
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+    db: LaporKampusDb,
+    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel(db) }
 ) {
     val state by vm.uiState.collectAsState()
 

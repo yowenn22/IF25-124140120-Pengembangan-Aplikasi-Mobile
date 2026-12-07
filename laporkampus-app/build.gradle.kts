@@ -3,14 +3,15 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 // Modul LaporKampus — meniru pola my-profile-app (modul aplikasi mandiri),
-// ditambah plugin serialization + dependensi Navigation Compose (Minggu 5)
-// dan Ktor Client (Minggu 6).
+// ditambah plugin serialization + dependensi Navigation Compose (Minggu 5),
+// Ktor Client (Minggu 6), dan SQLDelight (Minggu 7).
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.sqlDelight)
 }
 
 kotlin {
@@ -25,12 +26,16 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
+        // Minggu 7: uji database desktop (LaporanDbUji) butuh kotlin-test.
+        val desktopTest by getting
 
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             // Engine Ktor untuk Android (Minggu 6).
             implementation(libs.ktor.client.android)
+            // Driver SQLDelight untuk Android (Minggu 7).
+            implementation(libs.sqldelight.android.driver)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -50,11 +55,19 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
+            // SQLDelight (Minggu 7): runtime + Flow (asFlow/mapToList).
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
             // Engine Ktor untuk Desktop (Minggu 6).
             implementation(libs.ktor.client.cio)
+            // Driver SQLDelight untuk Desktop/JVM, JDBC SQLite (Minggu 7).
+            implementation(libs.sqldelight.sqlite.driver)
+        }
+        desktopTest.dependencies {
+            implementation(kotlin("test"))
         }
     }
 }
@@ -86,6 +99,18 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+// SQLDelight (Minggu 7): dari file .sq di
+// src/commonMain/sqldelight/ dibuat database LaporKampusDb di paket
+// com.yowen.laporkampus.db. Task generate-nya:
+//   ./gradlew :laporkampus-app:generateCommonMainLaporKampusDbInterface
+sqldelight {
+    databases {
+        create("LaporKampusDb") {
+            packageName.set("com.yowen.laporkampus.db")
+        }
     }
 }
 

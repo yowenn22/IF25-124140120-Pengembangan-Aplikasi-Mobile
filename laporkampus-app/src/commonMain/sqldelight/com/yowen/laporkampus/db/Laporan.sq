@@ -1,0 +1,27 @@
+CREATE TABLE Laporan (
+  id INTEGER NOT NULL PRIMARY KEY,
+  judul TEXT NOT NULL,
+  kategori TEXT NOT NULL,
+  lokasi TEXT NOT NULL,
+  deskripsi TEXT NOT NULL,
+  pelapor TEXT NOT NULL,
+  tanggal TEXT NOT NULL,
+  status TEXT NOT NULL
+);
+
+semua:
+SELECT * FROM Laporan ORDER BY id;
+
+byId:
+SELECT * FROM Laporan WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO Laporan VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM Laporan;
+
+-- Tambahan (bukan dari soal, tapi dibutuhkan DetailViewModel):
+-- ubah status satu laporan tanpa menulis ulang barisnya.
+ubahStatus:
+UPDATE Laporan SET status = ? WHERE id = ?;

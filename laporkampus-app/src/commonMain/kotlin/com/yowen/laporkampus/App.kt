@@ -19,6 +19,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.yowen.laporkampus.db.LaporKampusDb
 import com.yowen.laporkampus.nav.RuteDaftar
 import com.yowen.laporkampus.nav.RuteDetail
 import com.yowen.laporkampus.nav.RuteForm
@@ -33,18 +34,20 @@ import com.yowen.laporkampus.ui.LayarDetail
 import com.yowen.laporkampus.ui.LayarPeta
 import com.yowen.laporkampus.ui.LayarProfil
 
-@Composable
-fun App() = MaterialTheme {
-    LaporKampusApp()
-}
-
 /**
- * Dulu (sebelum Bagian 1): App.kt memakai `when` dengan state String
- * untuk memilih layar. Sekarang `when` itu diganti NavHost — NavController
- * yang menyimpan layar aktif di back stack, bukan variabel lokal.
+ * Minggu 7: App() menerima database (LaporKampusDb) yang dibuat di
+ * MainActivity (Android) / Main.kt (Desktop), polanya sama seperti
+ * App(database) di P7. Database diteruskan ke layar yang butuh:
+ * LayarDaftar (baca offline), Form (draf otomatis), dan Detail
+ * (baca + ubah status dari database).
  */
 @Composable
-fun LaporKampusApp(nav: NavHostController = rememberNavController()) {
+fun App(db: LaporKampusDb) = MaterialTheme {
+    LaporKampusApp(db)
+}
+
+@Composable
+fun LaporKampusApp(db: LaporKampusDb, nav: NavHostController = rememberNavController()) {
     Scaffold(bottomBar = {
         NavigationBar {
             val entry by nav.currentBackStackEntryAsState()
@@ -66,15 +69,17 @@ fun LaporKampusApp(nav: NavHostController = rememberNavController()) {
             composable<RuteDaftar> {
                 LayarDaftar(
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
-                    bukaForm = { nav.navigate(RuteForm) }
+                    bukaForm = { nav.navigate(RuteForm) },
+                    db = db
                 )
             }
             composable<RuteDetail> { entry ->
-                // Bagian 3: Detail TIDAK menerima Laporan dari Daftar.
+                // Bagian 3 Minggu 5: Detail TIDAK menerima Laporan dari Daftar.
                 // Daftar hanya mengirim id (Int), Detail memuat datanya
-                // sendiri lewat DetailViewModel(id).
+                // sendiri lewat DetailViewModel(id, db) — sekarang dari
+                // database, bukan dari memori.
                 val id = entry.toRoute<RuteDetail>().id
-                val vm = viewModel { DetailViewModel(id) }
+                val vm = viewModel { DetailViewModel(id, db) }
                 val state by vm.uiState.collectAsState()
                 LayarDetail(
                     state,
@@ -94,7 +99,8 @@ fun LaporKampusApp(nav: NavHostController = rememberNavController()) {
                             launchSingleTop = true
                         }
                     },
-                    kembali = { nav.popBackStack() }
+                    kembali = { nav.popBackStack() },
+                    db = db
                 )
             }
             composable<RutePeta> { LayarPeta() }

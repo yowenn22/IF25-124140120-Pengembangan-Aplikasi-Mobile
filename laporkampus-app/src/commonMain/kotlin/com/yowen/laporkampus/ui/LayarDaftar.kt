@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.yowen.laporkampus.db.LaporKampusDb
 import com.yowen.laporkampus.model.Laporan
 
 @Composable
@@ -47,17 +50,19 @@ fun DaftarLaporan(
 }
 
 /**
- * Layar daftar, Minggu 6: tampilannya mengikuti DaftarUiState
- * (Memuat / Ada / Error / Kosong). `when (state)` di bawah ini harus
- * menangani keempat cabang — kalau satu cabang lupa ditulis, compiler
- * langsung menunjuk `when` ini karena when-nya tidak exhaustive lagi.
- * Itulah yang dibahas di Bagian 3 No. 4.
+ * Layar daftar, Minggu 7 (offline-first): tampilannya mengikuti
+ * DaftarUiState (Memuat / Ada / Error / Kosong). Bedanya dengan
+ * Minggu 6: data dibaca dari database, bukan dari jaringan langsung.
+ * Kalau Ada dan luring = true, tampil pita "Offline — menampilkan
+ * data terakhir" di bawah judul — polanya sama seperti pita offline
+ * di proyek kelompok.
  */
 @Composable
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
-    vm: DaftarViewModel = viewModel { DaftarViewModel() }
+    db: LaporKampusDb,
+    vm: DaftarViewModel = viewModel { DaftarViewModel(db) }
 ) {
     val state by vm.uiState.collectAsState()
     Scaffold(
@@ -93,6 +98,19 @@ fun LayarDaftar(
                         color = Color.Gray,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
+                    if (s.luring) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "Offline — menampilkan data terakhir",
+                                color = Color.Gray,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = vm::muat) { Text("Coba lagi") }
+                        }
+                    }
                     DaftarLaporan(
                         s.semua,
                         onPilih = { bukaDetail(it.id) },

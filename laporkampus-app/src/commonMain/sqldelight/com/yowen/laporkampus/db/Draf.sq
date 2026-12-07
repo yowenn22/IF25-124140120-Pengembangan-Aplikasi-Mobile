@@ -1,0 +1,20 @@
+CREATE TABLE DrafLaporan (
+  id INTEGER NOT NULL PRIMARY KEY,
+  judul TEXT NOT NULL,
+  kategori TEXT NOT NULL,
+  lokasi TEXT NOT NULL,
+  deskripsi TEXT NOT NULL,
+  pelapor TEXT NOT NULL,
+  tanggal TEXT NOT NULL
+);
+
+-- Draf cuma satu baris (id = 1): draf terakhir yang sedang diisi di form.
+-- INSERT OR REPLACE artinya simpan baru menimpa draf lama.
+simpanDraf:
+INSERT OR REPLACE INTO DrafLaporan VALUES (1, ?, ?, ?, ?, ?, ?);
+
+ambilDraf:
+SELECT * FROM DrafLaporan WHERE id = 1;
+
+hapusDraf:
+DELETE FROM DrafLaporan;
