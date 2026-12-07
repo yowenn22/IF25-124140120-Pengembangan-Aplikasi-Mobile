@@ -12,6 +12,9 @@ androidx-lifecycle = "2.8.0"
 # (Kotlin 2.1.x / Compose 1.7.3) dan sudah mendukung rute bertipe.
 navigationCompose = "2.8.0-alpha10"
 serialization = "1.7.3"
+# Ktor Client. Disamakan dengan Hands-on P6 (Kotlin 2.1.0 / Compose 1.7.3):
+# Ktor 3.0.3 cocok dengan Kotlin 2.1.x, jangan pakai versi terbaru asal-asalan.
+ktor = "3.0.3"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -21,6 +24,12 @@ androidx-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycl
 compose-materialIconsCore = { module = "org.jetbrains.compose.material:material-icons-core", version = "1.7.3" }
 androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

@@ -17,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -24,11 +25,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jaringan", "Lainnya")
 
 /**
- * Form laporan baru (Bagian 2).
+ * Form laporan baru (Bagian 2 Minggu 5, diubah di Minggu 6).
  *
  * @param selesai dipanggil SEKALI dengan id laporan yang baru tersimpan.
  *   App.kt memakai callback ini untuk pindah ke RuteDetail(idBaru).
- *   Nama parameter ini sengaja "selesai", sesuai perintah tugas.
+ *   Di Minggu 6, selesai() hanya terpanggil kalau kirim ke server
+ *   berhasil dan pesannya persis "Laporan terkirim" — lihat
+ *   FormLaporanViewModel.simpan(). Kalau gagal, form tetap di tempat
+ *   dan menampilkan pesanGagal di bawah tombol Simpan.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -89,5 +93,8 @@ fun FormLaporanScreen(
         ) {
             Text(if (state.sedangMenyimpan) "Menyimpan" else "Simpan laporan")
         }
+        // Minggu 6: tampilkan pesan gagal kirim (misalnya tidak ada
+        // internet), supaya pengguna tahu kenapa form tidak kembali.
+        state.pesanGagal?.let { Text(it, color = Color.Red) }
     }
 }

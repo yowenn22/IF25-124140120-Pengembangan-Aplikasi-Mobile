@@ -3,7 +3,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 // Modul LaporKampus — meniru pola my-profile-app (modul aplikasi mandiri),
-// ditambah plugin serialization + dependensi Navigation Compose.
+// ditambah plugin serialization + dependensi Navigation Compose (Minggu 5)
+// dan Ktor Client (Minggu 6).
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
@@ -28,6 +29,8 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            // Engine Ktor untuk Android (Minggu 6).
+            implementation(libs.ktor.client.android)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -42,9 +45,16 @@ kotlin {
             implementation(libs.compose.materialIconsCore)
             implementation(libs.androidx.navigation.compose)
             implementation(libs.kotlinx.serialization.core)
+            implementation(libs.kotlinx.serialization.json)
+            // Ktor Client (Minggu 6): core + ContentNegotiation + JSON.
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
+            // Engine Ktor untuk Desktop (Minggu 6).
+            implementation(libs.ktor.client.cio)
         }
     }
 }

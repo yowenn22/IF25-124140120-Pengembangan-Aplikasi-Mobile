@@ -8,7 +8,9 @@ data class FormLaporanUiState(
     val pelapor: String = "Yowen Daniel",
     val tanggal: String = "05 Des 2026",
     val sedangMenyimpan: Boolean = false,
-    val idTersimpan: Int? = null
+    val idTersimpan: Int? = null,
+    /** Minggu 6: pesan gagal kirim dari pesanUntuk(), ditampilkan di form. */
+    val pesanGagal: String? = null
 ) {
     val galatJudul: String?
         get() = if (judul.isNotBlank()) null else "Judul wajib diisi"

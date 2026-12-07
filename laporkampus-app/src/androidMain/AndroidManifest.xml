@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Minggu 6: tanpa izin ini, Ktor tidak bisa keluar internet di Android
+         dan akan kena SecurityException: Permission denied (missing INTERNET
+         permission). Izin ini dicek di Bagian 2 No. 2. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application>
         <activity
             android:name=".MainActivity"
