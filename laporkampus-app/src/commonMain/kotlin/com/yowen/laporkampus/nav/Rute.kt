@@ -23,6 +23,9 @@ data class RuteDetail(val id: Int)
 object RuteForm
 
 @Serializable
+object RuteAsisten
+
+@Serializable
 object RutePeta
 
 @Serializable

@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.yowen.laporkampus.data.SumberLaporanOffline
 import com.yowen.laporkampus.data.pesanUntuk
-import com.yowen.laporkampus.db.LaporKampusDb
 import com.yowen.laporkampus.model.Laporan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,8 +31,7 @@ sealed interface DaftarUiState {
     data object Kosong : DaftarUiState
 }
 
-class DaftarViewModel(db: LaporKampusDb) : ViewModel() {
-    private val offline = SumberLaporanOffline(db)
+class DaftarViewModel(private val offline: SumberLaporanOffline) : ViewModel() {
     private val galat = MutableStateFlow<String?>(null)
     private val menyegarkan = MutableStateFlow(false)
 

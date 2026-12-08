@@ -20,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.yowen.laporkampus.db.LaporKampusDb
+import org.koin.compose.viewmodel.koinViewModel
 
 val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jaringan", "Lainnya")
 
@@ -53,8 +53,9 @@ val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jarin
 fun FormLaporanScreen(
     selesai: (Int) -> Unit,
     kembali: () -> Unit,
-    db: LaporKampusDb,
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel(db) }
+    bukaAsisten: () -> Unit = {},
+    db: LaporKampusDb? = null,
+    vm: FormLaporanViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
 
@@ -109,6 +110,12 @@ fun FormLaporanScreen(
             onFotoDiambil = vm::ubahFoto,
             onFotoDihapus = { vm.ubahFoto(null) }
         )
+        Button(
+            onClick = bukaAsisten,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Minta saran AI")
+        }
         Button(
             onClick = vm::simpan,
             enabled = state.bisaSimpan,

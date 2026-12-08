@@ -28,8 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.yowen.laporkampus.db.LaporKampusDb
+import org.koin.compose.viewmodel.koinViewModel
 import com.yowen.laporkampus.model.Laporan
 
 @Composable
@@ -61,8 +60,7 @@ fun DaftarLaporan(
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
-    db: LaporKampusDb,
-    vm: DaftarViewModel = viewModel { DaftarViewModel(db) }
+    vm: DaftarViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
     Scaffold(

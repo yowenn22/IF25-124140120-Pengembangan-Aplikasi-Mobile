@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.yowen.laporkampus.data.DriverFactory
+import com.yowen.laporkampus.di.modulPlatform
 import com.yowen.laporkampus.data.buatDatabase
 import com.yowen.laporkampus.data.seedJikaKosong
 
@@ -13,10 +14,12 @@ import com.yowen.laporkampus.data.seedJikaKosong
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val db = buatDatabase(DriverFactory(this).createDriver())
-        db.seedJikaKosong()
+        // Database dibuat Koin (dataModule) dari DriverFactory ini.
+        val driverFactory = DriverFactory(this)
+        buatDatabase(driverFactory.createDriver()).seedJikaKosong()
         setContent {
-            App(db)
+            // BuildConfig.GEMINI_API_KEY belum ditambahkan — pakai "" dulu.
+            App(modulPlatform(driverFactory, ""))
         }
     }
 }

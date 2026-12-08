@@ -14,7 +14,7 @@ import com.yowen.laporkampus.model.Laporan
  */
 class SumberLaporanJaringan(
     private val api: LaporanApi = LaporanApi(buatClient())
-) {
+) : SumberKirim {
     /** GET semua, lalu ubah tiap DTO jadi Laporan. */
     suspend fun semua(): List<Laporan> =
         api.semua().map { it.keLaporan() }
@@ -30,7 +30,7 @@ class SumberLaporanJaringan(
      * tidak ada internet), Ktor melempar exception dan fungsi ini
      * tidak mengembalikan apa-apa.
      */
-    suspend fun kirim(baru: Laporan): String {
+    override suspend fun kirim(baru: Laporan): String {
         api.kirim(baru.keDto())
         return "Laporan terkirim"
     }

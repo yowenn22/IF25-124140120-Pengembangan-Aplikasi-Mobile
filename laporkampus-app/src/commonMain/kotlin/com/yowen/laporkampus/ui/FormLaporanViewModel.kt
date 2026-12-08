@@ -2,6 +2,7 @@ package com.yowen.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yowen.laporkampus.data.SumberKirim
 import com.yowen.laporkampus.data.SumberLaporanJaringan
 import com.yowen.laporkampus.data.SumberLaporanOffline
 import com.yowen.laporkampus.data.pesanUntuk
@@ -40,7 +41,7 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)
 class FormLaporanViewModel(
     db: LaporKampusDb? = null,
-    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan()
+    private val sumber: SumberKirim = SumberLaporanJaringan()
 ) : ViewModel() {
     private val draf = db?.let { com.yowen.laporkampus.data.SumberDraf(it.drafQueries) }
     private val offline = db?.let { SumberLaporanOffline(it) }

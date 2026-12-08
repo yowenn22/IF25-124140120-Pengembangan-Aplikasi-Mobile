@@ -28,6 +28,13 @@ kotlin {
         val desktopMain by getting
         // Minggu 7: uji database desktop (LaporanDbUji) butuh kotlin-test.
         val desktopTest by getting
+        val commonTest by getting {
+            dependencies {
+                implementation(libs.kotlin.test)
+                implementation(libs.kotlinx.coroutines.test)
+                implementation(libs.compose.ui.test)
+            }
+        }
 
         androidMain.dependencies {
             implementation(compose.preview)
@@ -50,6 +57,10 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(libs.kotlinx.coroutines.core)
+            // Koin (Minggu 10): DI — koin-core + compose + viewmodel.
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
             implementation(libs.compose.materialIconsCore)
             implementation(libs.androidx.navigation.compose)
             implementation(libs.kotlinx.serialization.core)
@@ -71,6 +82,8 @@ kotlin {
         }
         desktopTest.dependencies {
             implementation(kotlin("test"))
+            implementation(libs.koin.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }
