@@ -7,6 +7,12 @@ package com.yowen.laporkampus.model
  *   Tebengan.pengemudi  -> Laporan.pelapor
  *   Tebengan.asal/tujuan -> Laporan.lokasi (alamat)
  *   StatusTebengan      -> StatusLaporan
+ *
+ * Minggu 8 Bagian 3: foto adalah PATH berkas foto bukti
+ * (mis. .../Pictures/bukti/bukti_20261208_021500.jpg), null kalau
+ * laporan tidak punya foto. Foto disimpan sebagai berkas, path-nya
+ * disimpan di database (konsisten dengan Minggu 7: foto = berkas,
+ * path di DB) — bukan data biner di dalam tabel.
  */
 data class Laporan(
     val id: Int,
@@ -16,6 +22,7 @@ data class Laporan(
     val deskripsi: String,
     val pelapor: String,
     val tanggal: String,
+    val foto: String? = null,
     val status: StatusLaporan = StatusLaporan.Baru
 )
 

@@ -6,6 +6,9 @@ CREATE TABLE Laporan (
   deskripsi TEXT NOT NULL,
   pelapor TEXT NOT NULL,
   tanggal TEXT NOT NULL,
+  -- Minggu 8 Bagian 3: path berkas foto bukti, boleh null (laporan
+  -- tanpa foto). Foto disimpan sebagai berkas, path-nya di sini.
+  foto TEXT,
   status TEXT NOT NULL
 );
 
@@ -16,7 +19,7 @@ byId:
 SELECT * FROM Laporan WHERE id = ?;
 
 simpan:
-INSERT OR REPLACE INTO Laporan VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO Laporan VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 hapusSemua:
 DELETE FROM Laporan;

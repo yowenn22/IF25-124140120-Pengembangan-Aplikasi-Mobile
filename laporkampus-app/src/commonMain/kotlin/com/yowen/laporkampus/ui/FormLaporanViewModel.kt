@@ -30,6 +30,12 @@ import kotlinx.coroutines.launch
  * Kalau db = null (misalnya di preview), form berperilaku seperti
  * Minggu 6: tidak ada draf dan laporan baru disimpan ke
  * PenyimpananLaporan (memori).
+ *
+ * Minggu 8 Bagian 3: tambah ubahFoto(path) — dipanggil TombolFoto
+ * setelah kamera berhasil menyimpan foto. Path foto ikut tersimpan
+ * di draf otomatis (lewat SumberDraf, karena fotoBukti bagian dari
+ * FormLaporanUiState) dan ikut terkirim sebagai bagian dari Laporan
+ * saat simpan() berhasil.
  */
 @OptIn(FlowPreview::class)
 class FormLaporanViewModel(
@@ -51,7 +57,8 @@ class FormLaporanViewModel(
                 lokasi = x.lokasi,
                 deskripsi = x.deskripsi,
                 pelapor = x.pelapor,
-                tanggal = x.tanggal
+                tanggal = x.tanggal,
+                fotoBukti = x.foto
             )
         }
         // Simpan draf otomatis, 500 ms setelah isian terakhir berubah.
@@ -72,6 +79,9 @@ class FormLaporanViewModel(
     fun ubahDeskripsi(teks: String) = _uiState.update { it.copy(deskripsi = teks.take(300)) }
     fun ubahPelapor(teks: String) = _uiState.update { it.copy(pelapor = teks.take(40)) }
 
+    /** Minggu 8 Bagian 3: simpan path berkas foto bukti ke state form. */
+    fun ubahFoto(path: String?) = _uiState.update { it.copy(fotoBukti = path) }
+
     /**
      * Minggu 6: simpan memanggil sumber.kirim() (POST ke JSONPlaceholder).
      * Form hanya kembali kalau pesannya persis "Laporan terkirim".
@@ -80,6 +90,9 @@ class FormLaporanViewModel(
      * database (offline.simpan) supaya Detail-nya bisa dibuka dari
      * database, dan draf dihapus. Kalau gagal, form tetap di tempat,
      * draf tetap ada, dan pesanGagal ditampilkan.
+     *
+     * Minggu 8: path foto bukti (s.fotoBukti) ikut dibawa ke Laporan
+     * baru, jadi Detail bisa menampilkan nama berkas fotonya.
      */
     fun simpan() {
         val s = _uiState.value
@@ -94,7 +107,8 @@ class FormLaporanViewModel(
                     lokasi = s.lokasi.trim(),
                     deskripsi = s.deskripsi.trim(),
                     pelapor = s.pelapor.trim(),
-                    tanggal = s.tanggal
+                    tanggal = s.tanggal,
+                    foto = s.fotoBukti
                 )
                 val pesan = sumber.kirim(laporanBaru)
                 if (pesan == "Laporan terkirim") {
@@ -107,7 +121,8 @@ class FormLaporanViewModel(
                             lokasi = s.lokasi.trim(),
                             deskripsi = s.deskripsi.trim(),
                             pelapor = s.pelapor.trim(),
-                            tanggal = s.tanggal
+                            tanggal = s.tanggal,
+                            foto = s.fotoBukti
                         )
                     }
                     if (offline != null) {

@@ -18,6 +18,9 @@ fun buatDatabase(driver: SqlDriver): LaporKampusDb = LaporKampusDb(driver)
  * belum pernah dihubungi. Setelah segarkan() berhasil, isi seed ini
  * diganti 100 laporan dari server — itu memang perilaku offline-first:
  * database selalu menampung data terakhir yang berhasil diambil.
+ *
+ * Minggu 8 Bagian 3: simpan() sekarang punya 9 parameter (tambah
+ * foto, diisi null untuk laporan contoh yang tidak punya foto).
  */
 fun LaporKampusDb.seedJikaKosong() {
     val q = laporanQueries
@@ -26,7 +29,7 @@ fun LaporKampusDb.seedJikaKosong() {
             contohLaporan.forEach { l ->
                 q.simpan(
                     l.id.toLong(), l.judul, l.kategori, l.lokasi,
-                    l.deskripsi, l.pelapor, l.tanggal, l.status.label()
+                    l.deskripsi, l.pelapor, l.tanggal, null, l.status.label()
                 )
             }
         }

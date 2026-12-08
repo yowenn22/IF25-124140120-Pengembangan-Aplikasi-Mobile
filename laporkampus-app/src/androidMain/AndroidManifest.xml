@@ -4,6 +4,18 @@
          dan akan kena SecurityException: Permission denied (missing INTERNET
          permission). Izin ini dicek di Bagian 2 No. 2. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Minggu 8 Bagian 3 No. 1: izin kamera (dangerous) — tanpa ini,
+         kamera tidak boleh dibuka dan requestPermission tidak ada gunanya.
+         Izin ini harus diminta saat aplikasi jalan (runtime permission),
+         bukan cuma ditulis di sini. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Kamera tidak wajib ada di perangkat (required="false"), supaya
+         aplikasi tetap bisa dipasang di emulator/HP tanpa kamera.
+         Kalau tidak ada kamera, TombolFoto tetap tampil tapi kamera
+         tidak bisa dibuka. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <application>
         <activity
             android:name=".MainActivity"
@@ -16,5 +28,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Minggu 8 Bagian 3 No. 1: FileProvider — TakePicture butuh Uri
+             content:// yang boleh ditulis aplikasi kamera. File biasa
+             (file://) tidak boleh dipakai sejak Android 7, aplikasinya
+             akan crash dengan FileUriExposedException. Authority-nya
+             "${applicationId}.fileprovider", folder yang boleh dibagikan
+             diatur di res/xml/file_paths.xml. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

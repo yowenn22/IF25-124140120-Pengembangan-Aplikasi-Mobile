@@ -38,6 +38,15 @@ val KATEGORI_LAPORAN = listOf("Fasilitas", "Kebersihan", "Keamanan", "IT / Jarin
  * Minggu 7: db dipakai FormLaporanViewModel untuk draf otomatis —
  * saat form dibuka, draf terakhir (kalau ada) langsung terisi;
  * setiap isian berubah, draf tersimpan otomatis setelah 500 ms.
+ *
+ * Minggu 8 Bagian 3: tombol "Ambil foto bukti" (TombolFoto,
+ * expect/actual) ditambahkan di bawah kolom Deskripsi. Catatan jujur:
+ * tombol ini TIDAK PERNAH ADA di kode sebelum Minggu 8 — grep
+ * foto/kamera/camera/bukti di repo latihan hasilnya kosong. Jadi
+ * Minggu 8 ini tombolnya benar-benar ditambahkan, bukan menggantikan
+ * placeholder. Foto yang diambil disimpan sebagai berkas, path-nya
+ * masuk ke ViewModel lewat vm.ubahFoto() dan ikut tersimpan di draf
+ * dan di laporan (lihat FormLaporanViewModel).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -92,6 +101,14 @@ fun FormLaporanScreen(
         )
         KolomTeks("Nama pelapor", state.pelapor, onValueChange = vm::ubahPelapor)
         Text("Tanggal: ${state.tanggal}")
+        // Minggu 8 Bagian 3: tombol foto bukti. Di Android, tombol ini
+        // meminta izin CAMERA lalu membuka kamera; di Desktop tombolnya
+        // nonaktif (lihat TombolFoto.desktop.kt).
+        TombolFoto(
+            fotoSaatIni = state.fotoBukti,
+            onFotoDiambil = vm::ubahFoto,
+            onFotoDihapus = { vm.ubahFoto(null) }
+        )
         Button(
             onClick = vm::simpan,
             enabled = state.bisaSimpan,

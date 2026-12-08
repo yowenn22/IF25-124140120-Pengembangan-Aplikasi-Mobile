@@ -5,13 +5,17 @@ CREATE TABLE DrafLaporan (
   lokasi TEXT NOT NULL,
   deskripsi TEXT NOT NULL,
   pelapor TEXT NOT NULL,
-  tanggal TEXT NOT NULL
+  tanggal TEXT NOT NULL,
+  -- Minggu 8 Bagian 3: path berkas foto bukti di draf, boleh null.
+  -- Supaya foto yang sudah diambil tidak hilang kalau form ditutup
+  -- sebelum laporan dikirim (draf otomatis Minggu 7).
+  foto TEXT
 );
 
 -- Draf cuma satu baris (id = 1): draf terakhir yang sedang diisi di form.
 -- INSERT OR REPLACE artinya simpan baru menimpa draf lama.
 simpanDraf:
-INSERT OR REPLACE INTO DrafLaporan VALUES (1, ?, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO DrafLaporan VALUES (1, ?, ?, ?, ?, ?, ?, ?);
 
 ambilDraf:
 SELECT * FROM DrafLaporan WHERE id = 1;

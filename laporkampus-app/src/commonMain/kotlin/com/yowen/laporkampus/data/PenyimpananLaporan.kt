@@ -26,12 +26,14 @@ object PenyimpananLaporan {
         lokasi: String,
         deskripsi: String,
         pelapor: String,
-        tanggal: String = "05 Des 2026"
+        tanggal: String = "05 Des 2026",
+        // Minggu 8 Bagian 3: path berkas foto bukti (null kalau tidak ada foto).
+        foto: String? = null
     ): Int {
         var idBaru = 0
         _daftar.update { lama ->
             idBaru = (lama.maxOfOrNull { it.id } ?: 0) + 1
-            lama + Laporan(idBaru, judul, kategori, lokasi, deskripsi, pelapor, tanggal)
+            lama + Laporan(idBaru, judul, kategori, lokasi, deskripsi, pelapor, tanggal, foto)
         }
         return idBaru
     }

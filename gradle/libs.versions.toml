@@ -8,6 +8,10 @@ android-minSdk = "24"
 android-targetSdk = "36"
 androidx-activityCompose = "1.9.3"
 androidx-lifecycle = "2.8.0"
+# Minggu 8 Bagian 3: core-ktx untuk ContextCompat (cek izin kamera)
+# dan FileProvider (Uri untuk TakePicture). Versinya disamakan dengan
+# Hands-on P8 (1.13.1).
+androidx-core-ktx = "1.13.1"
 # Navigation Compose Multiplatform. Disamakan dengan Hands-on P5
 # (Kotlin 2.1.x / Compose 1.7.3) dan sudah mendukung rute bertipe.
 navigationCompose = "2.8.0-alpha10"
@@ -23,6 +27,7 @@ sqldelight = "2.0.2"
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core-ktx" }
 androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 compose-materialIconsCore = { module = "org.jetbrains.compose.material:material-icons-core", version = "1.7.3" }

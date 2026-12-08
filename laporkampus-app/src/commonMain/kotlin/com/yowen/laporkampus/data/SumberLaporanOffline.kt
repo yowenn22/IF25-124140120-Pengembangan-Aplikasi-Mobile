@@ -28,6 +28,8 @@ fun LaporanBaris.keLaporan() = Laporan(
     deskripsi = deskripsi,
     pelapor = pelapor,
     tanggal = tanggal,
+    // Minggu 8 Bagian 3: path berkas foto bukti (null kalau tidak ada foto).
+    foto = foto,
     status = when (status) {
         "Diproses" -> StatusLaporan.Diproses
         "Selesai" -> StatusLaporan.Selesai
@@ -94,7 +96,7 @@ class SumberLaporanOffline(
     private fun simpanLokal(l: Laporan) {
         q.simpan(
             l.id.toLong(), l.judul, l.kategori, l.lokasi,
-            l.deskripsi, l.pelapor, l.tanggal, l.status.label()
+            l.deskripsi, l.pelapor, l.tanggal, l.foto, l.status.label()
         )
     }
 }

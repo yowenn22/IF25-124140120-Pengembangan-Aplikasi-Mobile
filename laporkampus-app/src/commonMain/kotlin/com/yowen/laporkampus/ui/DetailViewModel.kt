@@ -27,6 +27,10 @@ import app.cash.sqldelight.coroutines.mapToOneOrNull
  * dibuka walau aplikasi baru dibuka ulang tanpa internet. Ubah
  * status juga menulis ke database (query ubahStatus di Laporan.sq),
  * bukan ke memori.
+ *
+ * Minggu 8 Bagian 3: path foto bukti (baris.foto) ikut dipetakan ke
+ * model Laporan, supaya LayarDetail bisa menampilkan nama berkas
+ * foto bukti laporan itu.
  */
 sealed class DetailUiState {
     data object Memuat : DetailUiState()
@@ -53,6 +57,7 @@ class DetailViewModel(
                         deskripsi = baris.deskripsi,
                         pelapor = baris.pelapor,
                         tanggal = baris.tanggal,
+                        foto = baris.foto,
                         status = when (baris.status) {
                             "Diproses" -> StatusLaporan.Diproses
                             "Selesai" -> StatusLaporan.Selesai

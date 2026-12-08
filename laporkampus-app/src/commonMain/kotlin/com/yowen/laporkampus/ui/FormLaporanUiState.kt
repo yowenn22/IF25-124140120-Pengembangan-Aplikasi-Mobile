@@ -7,6 +7,8 @@ data class FormLaporanUiState(
     val deskripsi: String = "",
     val pelapor: String = "Yowen Daniel",
     val tanggal: String = "05 Des 2026",
+    /** Minggu 8 Bagian 3: path berkas foto bukti, null kalau belum ada foto. */
+    val fotoBukti: String? = null,
     val sedangMenyimpan: Boolean = false,
     val idTersimpan: Int? = null,
     /** Minggu 6: pesan gagal kirim dari pesanUntuk(), ditampilkan di form. */

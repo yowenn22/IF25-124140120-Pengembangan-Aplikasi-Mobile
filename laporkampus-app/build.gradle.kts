@@ -32,6 +32,9 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            // Minggu 8 Bagian 3: ContextCompat (cek izin kamera) dan
+            // FileProvider (Uri untuk TakePicture).
+            implementation(libs.androidx.core.ktx)
             // Engine Ktor untuk Android (Minggu 6).
             implementation(libs.ktor.client.android)
             // Driver SQLDelight untuk Android (Minggu 7).
@@ -85,6 +88,10 @@ android {
     }
     sourceSets["main"].apply {
         manifest.srcFile("src/androidMain/AndroidManifest.xml")
+        // Minggu 8 Bagian 3: file_paths.xml untuk FileProvider ada di
+        // src/androidMain/res/xml/ — tanpa baris ini, @xml/file_paths
+        // di manifest tidak ketemu dan build gagal.
+        res.srcDirs("src/androidMain/res")
     }
     packaging {
         resources {

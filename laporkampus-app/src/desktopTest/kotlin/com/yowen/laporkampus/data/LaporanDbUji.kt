@@ -12,6 +12,9 @@ import kotlin.test.assertEquals
  * dulu, seperti di DriverFactory desktop P7.
  *
  * Jalankan: ./gradlew :laporkampus-app:desktopTest
+ *
+ * Minggu 8 Bagian 3: simpan() sekarang punya 9 parameter (tambah
+ * foto, diisi null karena laporan uji ini tidak punya foto).
  */
 class LaporanDbUji {
 
@@ -27,13 +30,13 @@ class LaporanDbUji {
             1, "Lampu jalan mati di depan GKU 1", "Fasilitas",
             "Jl. Terusan Ryacudu, depan GKU 1",
             "Lampu jalan sudah mati tiga malam.", "Yowen Daniel",
-            "01 Des 2026", "Baru"
+            "01 Des 2026", null, "Baru"
         )
         q.simpan(
             2, "AC rusak di Labtek 3", "Fasilitas",
             "Labtek 3, Ruang 301",
             "AC hanya mengeluarkan angin panas.", "Sinta",
-            "01 Des 2026", "Diproses"
+            "01 Des 2026", null, "Diproses"
         )
 
         val semua = q.semua().executeAsList()

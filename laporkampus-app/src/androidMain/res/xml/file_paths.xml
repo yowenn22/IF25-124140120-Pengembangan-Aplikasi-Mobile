@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minggu 8 Bagian 3 No. 1: folder yang boleh dibagikan FileProvider
+     ke aplikasi kamera. Foto bukti disimpan di folder Pictures/bukti/
+     di dalam external files aplikasi (getExternalFilesDir) — folder ini
+     milik aplikasi sendiri, jadi tidak butuh izin penyimpanan tambahan,
+     dan ikut terhapus saat aplikasi di-uninstall. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="foto_bukti"
+        path="Pictures/bukti/" />
+</paths>

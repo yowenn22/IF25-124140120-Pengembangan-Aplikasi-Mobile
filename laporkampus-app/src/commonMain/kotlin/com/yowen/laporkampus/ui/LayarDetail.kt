@@ -65,6 +65,14 @@ fun LayarDetail(
                     Text(" ${l.tanggal}")
                 }
                 Text("Deskripsi: ${l.deskripsi}")
+                // Minggu 8 Bagian 3: tampilkan nama berkas foto bukti
+                // kalau laporan ini punya foto. Yang ditampilkan cuma
+                // nama berkasnya — menampilkan gambarnya langsung butuh
+                // pustaka pemuat gambar (misalnya Coil) dan itu di luar
+                // tugas minggu ini. Path lengkapnya tersimpan di database.
+                l.foto?.let { path ->
+                    Text("Foto bukti: ${path.substringAfterLast("/")}")
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = majuStatus,
